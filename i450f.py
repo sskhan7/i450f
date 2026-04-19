@@ -11,7 +11,6 @@ import plotly.express as px
 # ── Page configuration ──────────────────────────────────────
 st.set_page_config(
     page_title="Career Earnings Explorer",
-    page_icon="💼",
     layout="wide"
 )
 
@@ -79,12 +78,11 @@ def load_data():
 
 
 # ── Title and intro ──────────────────────────────────────────
-st.title("💼 Career Earnings & Work-Life Analysis")
+st.title("Career Earnings & Work-Life Analysis")
 st.markdown(
     "Explore how **occupation**, **education**, and **hours worked** "
     "relate to annual income — using 2023 IPUMS Census microdata."
 )
-st.markdown("**Authors:** [Name 1], [Name 2], [Name 3]")
 st.divider()
 
 # ── Load data (show spinner while loading) ───────────────────
@@ -97,7 +95,7 @@ with st.spinner("Loading census data…"):
 # The widget lets the user pick which occupation categories
 # to include, which updates BOTH charts automatically.
 # ════════════════════════════════════════════════════════════
-st.sidebar.header("🔍 Filter the Data")
+st.sidebar.header("Filter the Data")
 st.sidebar.markdown("Select one or more **occupation categories** to explore.")
 
 # Build the list of available categories, dropping any NaN values
@@ -158,7 +156,7 @@ st.divider()
 # CHART 1 — Average Annual Income by Occupation Category
 # (Horizontal bar chart, sorted highest to lowest)
 # ════════════════════════════════════════════════════════════
-st.subheader("📊 Chart 1: Average Annual Income by Occupation Category")
+st.subheader("Chart 1: Average Annual Income by Occupation Category")
 st.markdown(
     "This chart shows which career fields pay the most on average. "
     "Use the sidebar to add or remove categories."
@@ -203,7 +201,7 @@ st.plotly_chart(fig1, use_container_width=True)
 # (Scatter plot, one dot per occupation category)
 # Shows the work-life balance trade-off across careers
 # ════════════════════════════════════════════════════════════
-st.subheader("⏱️ Chart 2: Hours Worked vs. Income by Occupation Category")
+st.subheader("Chart 2: Hours Worked vs. Income by Occupation Category")
 st.markdown(
     "Each dot represents an occupation category. Categories toward the "
     "**top-left** earn more while working fewer hours — better work-life balance. "
@@ -255,7 +253,7 @@ st.plotly_chart(fig2, use_container_width=True)
 # ════════════════════════════════════════════════════════════
 # OPTIONAL DETAIL TABLE — expandable so it doesn't crowd the app
 # ════════════════════════════════════════════════════════════
-with st.expander("📋 View Summary Table (click to expand)"):
+with st.expander("View Summary Table (click to expand)"):
     summary = (
         filtered_df
         .groupby("Major Category")
